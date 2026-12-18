@@ -1,0 +1,13 @@
+### Job queue migration
+
+**You own the semantic mapping and the contract.** A queue migration preserves retry, ordering, timing, and side-effect behavior. It is not a mechanical wrapper.
+
+1. Run `node scripts/preflight.mjs`. Read the plain `temporal-developer` job queue reference and the language standalone activities or workflow references before designing. Inventory every job type, trigger, payload, schedule, retry setting, timeout, concurrency limit, priority, idempotency key, dedupe rule, and downstream side effect.
+2. Choose the Temporal primitive per job using the job queue mapping. A single background unit maps to a standalone activity, including delayed one-shot jobs via start delay. Chained, fan-out with join, compensation, approval waits, or entity state map to a workflow. Recurring calendar jobs map to a schedule. Do not build a dispatcher workflow or an activity that polls the old queue.
+3. Define the identity and retries. Map old job identifiers to activity IDs or workflow IDs chosen from business keys. Choose conflict and reuse policies deliberately. Translate retry counts to maximum attempts without an off-by-one error. Set start-to-close and heartbeat timeouts. Remove hand-rolled retry loops from handlers where the Temporal retry policy owns retries.
+4. Pin behavior before moving it. Capture the old queue's observable contract in characterization tests or recorded outputs, including failure and retry behavior and any quirks that callers rely on. Keep the old implementation until parity is proven.
+5. Build the worker and producer path. Register activities on the correct task queue, wire structured errors and non-retryable classification, add tracing and metrics, and keep payloads small. Idempotency keys must protect the migration window when both systems can run.
+6. Verify parity on the test environment and a local worker. Drive representative jobs through Temporal and compare outcomes, attempt counts, delays, deduplication, and failure states against the baseline. For parallel-run cutover, show one job cannot produce two external effects.
+7. Cut over producers, observe for a bounded window, then migrate callers and delete the old queue handlers in the same change per **principle-migrate-callers-then-delete-legacy-apis**. Run **temporal-review** on the design before cutover and **Opening a PR** for the code.
+
+**Reply:** the job inventory and primitive mapping table, identity and retry translation, parity evidence and commands, cutover and rollback plan, and what remains on the old queue. Include decisions where Temporal semantics differ from the old system.

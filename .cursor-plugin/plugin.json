@@ -1,0 +1,32 @@
+{
+  "name": "temporal-pstack",
+  "displayName": "temporal-pstack",
+  "version": "0.1.0",
+  "description": "pstack fork focused on Temporal-based development: durable workflow design, replay-backed verification, safe workflow evolution, protected live operations, and worker tuning. Routes the plain Temporal skills through rigorous workflows.",
+  "author": {
+    "name": "temporal-pstack contributors (fork of pstack by Lauren Tan)"
+  },
+  "homepage": "https://github.com/your-org/temporal-pstack",
+  "repository": "https://github.com/your-org/temporal-pstack",
+  "license": "MIT",
+  "keywords": [
+    "temporal",
+    "durable-execution",
+    "workflow",
+    "pstack",
+    "temporal-mode",
+    "replay",
+    "principles",
+    "agent-style"
+  ],
+  "category": "developer-tools",
+  "tags": [
+    "temporal",
+    "workflow",
+    "principles",
+    "review",
+    "replay"
+  ],
+  "skills": "./skills/",
+  "agents": "./agents/"
+}
