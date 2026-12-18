@@ -350,7 +350,11 @@ def main() -> None:
     ADAPTER.write_text(ADAPTER_DOC, encoding="utf-8")
     if not MODELS.exists():
         if UPSTREAM_MODELS.exists():
-            MODELS.write_text(UPSTREAM_MODELS.read_text(encoding="utf-8"), encoding="utf-8")
+            inherited = UPSTREAM_MODELS.read_text(encoding="utf-8")
+            inherited = inherited.replace("pstack model roles", "temporal-pstack model roles").replace(
+                "/setup-pstack", "/setup-temporal-pstack"
+            )
+            MODELS.write_text(inherited, encoding="utf-8")
         else:
             MODELS.write_text(MODELS_FALLBACK, encoding="utf-8")
     if not args.no_wire:
